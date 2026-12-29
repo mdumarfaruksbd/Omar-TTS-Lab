@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omar TTS Lab</title>
+<meta name="description" content="A guided look at Omar TTS Lab, an app that turns a script into speech on your own computer.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --desk: #d5dde2; --panel: #f5f7f8; --ink: #15232e; --soft: #465866; --line: #71838f; --cue: #07693b;
+    --face: #2c4154; --face-ink: #f0f4f7; --face-soft: #bccbd6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --desk: #182632; --panel: #213241; --ink: #e9f0f4; --soft: #adbecb; --line: #7990a1; --cue: #4fd196; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--desk); color: var(--ink); font: 1.0625rem/1.5 "Gill Sans", "Gill Sans Nova", "Gill Sans MT", system-ui, sans-serif; }
+  .wrap { max-width: 64rem; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); }
+  header { background: var(--face); color: var(--face-ink); padding-block: clamp(2.5rem, 8vw, 5.5rem); }
+  h1 { font-size: clamp(2.75rem, 9vw, 5.5rem); line-height: 1; font-weight: 600; letter-spacing: -.02em; margin: 0 0 1.25rem; text-wrap: balance; }
+  header p { font: clamp(1.15rem, 2.4vw, 1.4rem)/1.5 Charter, "Bitstream Charter", Cambria, Georgia, serif; max-width: 36rem; margin: 0; color: var(--face-soft); }
+  main { padding-block: clamp(2rem, 5vw, 3.5rem); }
+  h2 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 .5rem; }
+  .intro { max-width: 40rem; margin: 0 0 1.75rem; color: var(--soft); }
+  .versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; }
+  .version { background: var(--panel); border-radius: 10px; padding: clamp(1.25rem, 3vw, 1.75rem); display: flex; flex-direction: column; }
+  .version h3 { font-size: 1.4rem; margin: 0 0 .5rem; }
+  .version p { margin: 0 0 .9rem; }
+  .version ul { margin: 0 0 1.5rem; padding-left: 1.1rem; }
+  .version li { margin-bottom: .35rem; }
+  .repo { margin-top: 0; display: block; min-height: 44px; padding: .7rem 1rem; border-radius: 5px; font-weight: 600; }
+  /* No address yet: dashed, not a link, and it says so in words. */
+  .repo.placeholder { border: 2px dashed var(--line); }
+  .repo.placeholder small { display: block; font-size: .95rem; font-weight: 400; color: var(--soft); }
+  a.repo { border: 2px solid var(--cue); color: var(--cue); }
+  a:focus-visible { outline: 3px solid var(--cue); outline-offset: 3px; }
+  a.repo small { display: block; font-size: .95rem; font-weight: 400; color: var(--soft); }
+  main a, footer a { color: var(--cue); }
+  .notice { background: var(--panel); border-radius: 10px; padding: 1.1rem 1.4rem; margin: 0 0 1.75rem; }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; padding: 0; margin: 0 0 3rem; }
+  nav a { display: inline-block; padding-block: .6rem; }
+  .part { margin-bottom: clamp(3rem, 7vw, 4.5rem); }
+  .part > p, .part > ul { max-width: 42rem; }
+  .part > p { margin: 0 0 .75rem; font-size: 1.15rem; }
+  .part > ul { margin: 0 0 1.5rem; padding-left: 1.2rem; }
+  .part li { margin-bottom: .35rem; }
+  figure { margin: 0 0 1.5rem; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  figcaption { margin-top: .5rem; color: var(--soft); }
+  .version figure { margin: 1.25rem 0 0; }
+  .version .repo + figure img { border-radius: 5px; }
+  footer { padding-block: 0 3rem; color: var(--soft); }
+  footer p { max-width: 44rem; margin: 0 0 .75rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Omar TTS Lab</h1>
+    <p>Type a script, choose a voice, and turn it into speech on your own computer. ElevenLabs is there too if you choose it, and then your text goes to their service.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="notice"><b>This page is only a guide.</b> It cannot make speech: the app runs on your own computer, not here. The pictures show the real interface filled with mock data: the voices, clips, hardware and speeds are made up. Select a picture to see it full size.</p>
+  <nav aria-label="Parts of the app"><ul><li><a href="#studio">Studio</a></li><li><a href="#voices">Voices</a></li><li><a href="#editor">Waveform editor</a></li><li><a href="#history">History</a></li><li><a href="#models">Models</a></li><li><a href="#elevenlabs">ElevenLabs</a></li><li><a href="#settings">Settings</a></li><li><a href="#get">Get the app</a></li></ul></nav>
+
+  <section class="part" id="studio">
+    <h2>Studio</h2>
+    <p>Where a clip is made, in three steps.</p>
+    <ul><li><b>Script:</b> type or paste the words and pick their language.</li><li><b>Voice:</b> pick whose voice reads it.</li><li><b>Model:</b> OmniVoice works on your computer. ElevenLabs is marked “cloud”, because your text is sent there.</li><li><b>Make the voice</b> starts it. The clip then appears below and in History.</li></ul>
+    <figure><a href="images/studio-cue.png"><img src="images/studio-cue.png" width="1280" height="860" alt="The Studio page with a script about a fox, three made-up voices, and OmniVoice selected as the model" loading="lazy"></a><figcaption>Studio in the Cue light design. Mock data.</figcaption></figure>
+  </section>
+  <section class="part" id="voices">
+    <h2>Voices</h2>
+    <p>The recordings a model can copy. Use only your own voice, or one you have permission to use.</p>
+    <ul><li>Record in the page, or add a sound file.</li><li>Play, rename or delete each voice.</li></ul>
+    <figure><a href="images/voices.png"><img src="images/voices.png" width="1280" height="860" alt="The Voices page listing three made-up voices with play, rename and delete buttons" loading="lazy"></a><figcaption>The voice list. Mock data.</figcaption></figure>
+  </section>
+  <section class="part" id="editor">
+    <h2>Waveform editor</h2>
+    <p>Opens when you add a recording, so you can keep only the good part.</p>
+    <ul><li>Drag across the waveform to select a section, then drag its edges.</li><li>Zoom in for a finer cut.</li><li>Listen to the original and to the trimmed version before saving.</li></ul>
+    <figure><a href="images/editor.png"><img src="images/editor.png" width="1280" height="860" alt="The waveform editor with a recording drawn as a wave and controls for playing and trimming" loading="lazy"></a><figcaption>Trimming a computer-made test tone. Mock data.</figcaption></figure>
+  </section>
+  <section class="part" id="history">
+    <h2>History</h2>
+    <p>Every clip you have made.</p>
+    <ul><li>Filter by today, yesterday, older or other dates.</li><li>Play, download or rename a clip, reuse its script, or delete it.</li></ul>
+    <figure><a href="images/history.png"><img src="images/history.png" width="1280" height="860" alt="The History page with clips grouped by day, each with a waveform and buttons" loading="lazy"></a><figcaption>Clips grouped by day. Mock data.</figcaption></figure>
+  </section>
+  <section class="part" id="models">
+    <h2>Models</h2>
+    <p>The part that speaks.</p>
+    <ul><li>Shows what suits your computer.</li><li>Installs, tests and removes a model.</li></ul>
+    <figure><a href="images/models.png"><img src="images/models.png" width="1280" height="860" alt="The Models page showing an example processor and the OmniVoice model" loading="lazy"></a><figcaption>An example computer, not a real one. Mock data.</figcaption></figure>
+  </section>
+  <section class="part" id="elevenlabs">
+    <h2>ElevenLabs</h2>
+    <p>Optional cloud voices from your own ElevenLabs account.</p>
+    <ul><li>Your key and text go to ElevenLabs when you use it.</li><li>Use a key once, or save it in the macOS Keychain.</li></ul>
+    <figure><a href="images/elevenlabs.png"><img src="images/elevenlabs.png" width="1280" height="860" alt="The ElevenLabs page with an empty key field and a notice that it is a cloud service" loading="lazy"></a><figcaption>No real key was used. Mock data.</figcaption></figure>
+  </section>
+  <section class="part" id="settings">
+    <h2>Settings</h2>
+    <p>How the app looks and which language its buttons use.</p>
+    <ul><li>Panel language is separate from the language spoken. Most translations are partial.</li><li>Design switches between Cue light and Classic.</li><li>Script polishing is optional and sends the script to Google’s Gemini. It needs your own key; Google sets the limits and prices, and some use may be charged.</li></ul>
+    <figure><a href="images/settings.png"><img src="images/settings.png" width="1280" height="860" alt="The Settings page with panel language, design switch and script polishing" loading="lazy"></a><figcaption>Settings. Mock data.</figcaption></figure><figure><a href="images/studio-classic.png"><img src="images/studio-classic.png" width="1280" height="860" alt="The same Studio page in the darker Classic design" loading="lazy"></a><figcaption>The same Studio in the Classic design, shown with substitute fonts. Mock data.</figcaption></figure>
+  </section>
+
+  <section id="get">
+  <h2>Get the app</h2>
+  <p class="intro">There are two separate versions. Only the Mac version can be downloaded so far.</p>
+  <div class="versions">
+    <section class="version" aria-labelledby="mac">
+      <h3 id="mac">For Mac</h3>
+      <p>Runs on macOS only, with the OmniVoice model.</p>
+      <ul>
+        <li>OmniVoice's Python has to be set up by hand first</li>
+        <li>Tested on one Apple silicon Mac; Intel Macs are untested</li>
+        <li>Not yet tested: saving a key in the real Keychain, real ElevenLabs or Gemini use, and a complete first setup with downloads</li>
+      </ul>
+      <a class="repo" href="https://github.com/mdumarfaruksbd/Omar-TTS-Lab">Omar TTS Lab on GitHub</a>
+    </section>
+    <section class="version" aria-labelledby="cross">
+      <h3 id="cross">Cross-platform</h3>
+      <p>Experimental, for Mac, Windows and Linux.</p>
+      <ul>
+        <li>Linux: starts and passes its tests in a container; speech is untested</li>
+        <li>Windows: simulated tests only, never run on a real PC</li>
+      </ul>
+      <!-- PLACEHOLDER. When the real address is known, replace this whole <div> with:
+           <a class="repo" href="REAL ADDRESS">Cross-platform version on GitHub</a> -->
+      <div class="repo placeholder">Cross-platform link: placeholder<small>The repository address is not set yet.</small></div>
+      <figure><a href="images/cross-no-key-store.png"><img src="images/cross-no-key-store.png" width="1280" height="860" alt="The ElevenLabs page explaining that a key cannot be saved on this system" loading="lazy"></a><figcaption>Cross-platform version, imitating a Linux computer without a key store: a key can be used once but not saved. Mock data.</figcaption></figure>
+    </section>
+  </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>App code: <a href="https://github.com/mdumarfaruksbd/Omar-TTS-Lab/blob/main/LICENSE">MIT licence</a>, © 2026 Developer Fahim Islam. Other licences and credits: <a href="https://github.com/mdumarfaruksbd/Omar-TTS-Lab/blob/main/THIRD_PARTY.md">third-party notices</a>.</p>
+  <p>The OmniVoice model has its own licence, CC-BY-NC, for non-commercial use.</p>
+</footer>
+</body>
+</html>

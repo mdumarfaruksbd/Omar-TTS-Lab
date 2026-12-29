@@ -14,7 +14,7 @@ The Mac requirements preserve upstream version pins but do not have macOS wheel 
 
     data/runtimes/torch-cpu/python/bin/python -c "import torch, omnivoice" && touch data/runtimes/torch-cpu/READY
 
-After setup, start using Start-Fahim-TTS-Mac.command. In the app, install OmniVoice; its model files are downloaded to data/models with the upstream checksums. Keep the terminal open while the app runs. Installing from model files already on the Mac, and making a clip, worked on that Mac; the download itself has not been tested there.
+After setup, start using Start-Omar-TTS-Mac.command. In the app, install OmniVoice; its model files are downloaded to data/models with the upstream checksums. Keep the terminal open while the app runs. Installing from model files already on the Mac, and making a clip, worked on that Mac; the download itself has not been tested there.
 
 ## UI branding
 Edit the BRAND name and product at the top of web/app.js. Reload the page to see changes. Keep LICENSE and THIRD_PARTY.md intact when redistributing.

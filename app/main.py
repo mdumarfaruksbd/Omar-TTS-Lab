@@ -1,8 +1,8 @@
-"""Fahim TTS Lab: start the local server and open the page.
+"""Omar TTS Lab: start the local server and open the page.
 
-    python app\\main.py [--port 7870] [--no-browser]
+    python app/main.py [--port 7870] [--no-browser]
 
-Started for the user by "Start Fahim TTS Lab.bat".
+Started for the user by Start-Omar-TTS-Mac.command.
 """
 
 from __future__ import annotations
