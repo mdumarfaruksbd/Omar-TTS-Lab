@@ -1,0 +1,21 @@
+# What the app creates or downloads: voices, clips, models, settings (which can hold a Gemini key)
+/data/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+# Audio of any kind: clips, recordings, test sounds
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.ogg
+*.oga
+*.opus
+*.flac
+*.webm
+*.aif
+*.aiff
+*.caf
+# The one exception: the computer-made sample described in THIRD_PARTY.md. Its checksum is there too.
+!/web/sample-voice.wav
