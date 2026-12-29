@@ -4,7 +4,13 @@ Type a script, choose a voice, and turn it into speech on your own Mac. The app 
 
 **It currently supports macOS only.** It is experimental, and has been tested on one Apple silicon Mac. It does not run on Windows or Linux; work on those systems is separate and not part of this repository.
 
-It is based on [Fahim TTS Lab](https://github.com/fahimislam7409-boop/FahimIslamTTSLab) by Developer Fahim Islam. That is a different project, for Windows: its downloads and its `Start Fahim TTS Lab.bat` are not this app.
+## A look at the app
+
+[![The Studio page with a short script, a choice of voices, and OmniVoice selected](docs/images/studio-cue.png)](https://mdumarfaruksbd.github.io/Omar-TTS-Lab/)
+
+*Mock data: the voices, clips, hardware and speeds in this picture are made up.*
+
+**[See the guide](https://mdumarfaruksbd.github.io/Omar-TTS-Lab/)** for what each part does. It is only a guide: speech is made by the app on your own Mac, not on that page.
 
 ## What you need
 
@@ -25,7 +31,7 @@ Or open [the repository's page](https://github.com/mdumarfaruksbd/Omar-TTS-Lab),
 ## Set up and start
 
 1. Prepare OmniVoice's Python once, by hand: follow [README-Mac.md](README-Mac.md).
-2. Open `Start-Fahim-TTS-Mac.command`. If macOS blocks it, open Terminal in this folder and run `./Start-Fahim-TTS-Mac.command`.
+2. Open `Start-Omar-TTS-Mac.command`. If macOS blocks it, open Terminal in this folder and run `./Start-Omar-TTS-Mac.command`.
 3. The page opens at `http://127.0.0.1:7870`. Keep the Terminal window open while you use it.
 4. On the Models page, install OmniVoice. The app downloads the model, checks it, and makes a test clip.
 5. In Studio, write a script, pick a voice and make the clip.

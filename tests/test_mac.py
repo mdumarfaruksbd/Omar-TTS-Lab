@@ -7,6 +7,7 @@ actual computer and is skipped on any other system.
     python -m unittest discover tests
 """
 
+import re
 import sys
 import tempfile
 import unittest
@@ -135,6 +136,16 @@ class Mac(unittest.TestCase):
         self.assertTrue(exe.exists())
 
 
+class Guides(unittest.TestCase):
+    def test_the_guides_name_the_start_file_that_is_here(self):
+        top = Path(__file__).resolve().parents[1]
+        here = [f.name for f in top.glob("*.command")]
+        self.assertEqual(len(here), 1, here)
+        for guide in ("README.md", "README-Mac.md"):
+            named = set(re.findall(r"[\w-]+\.command", (top / guide).read_text(encoding="utf-8")))
+            self.assertEqual(named, set(here), guide)
+
+
 @unittest.skipUnless(sys.platform == "darwin", "reads a real Mac")
 class RealMac(unittest.TestCase):
     """REAL: asks this computer. No model, key store or user data is touched."""
@@ -150,7 +161,7 @@ class RealMac(unittest.TestCase):
         import shutil
         import subprocess
 
-        source = Path(__file__).resolve().parents[1] / "Start-Fahim-TTS-Mac.command"
+        source = Path(__file__).resolve().parents[1] / "Start-Omar-TTS-Mac.command"
         with tempfile.TemporaryDirectory(prefix="a folder ") as tmp:
             out = subprocess.run(["/bin/zsh", shutil.copy(source, tmp)], capture_output=True, text=True, cwd="/")
         self.assertEqual(out.returncode, 1)

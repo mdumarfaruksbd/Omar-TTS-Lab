@@ -27,7 +27,7 @@ import server  # noqa: E402
 import store  # noqa: E402
 from jobs import Job, UserError  # noqa: E402
 
-LAUNCHER = "Start-Fahim-TTS-Mac.command"
+LAUNCHER = "Start-Omar-TTS-Mac.command"
 MAC = {"os": "Darwin", "windows": False, "mac_mps_candidate": True, "cpu": {"name": "arm", "threads": 8, "avx2": False, "avx512": False},
        "ram_gb": 16.0, "gpus": [], "disk_free_gb": 100.0}  # fmt: skip
 FILE = {"path": "model.bin", "url": "test://model.bin", "size": 5, "sha256": ""}
